@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Secret Access 🔐</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ffcc;
+  font-family: monospace;
+  text-align: center;
+}
+
+.screen {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.active { display: flex; }
+
+input {
+  padding: 10px;
+  font-size: 18px;
+  text-align: center;
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 10px;
+  background: #00ffcc;
+  color: black;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+img {
+  width: 200px;
+  margin: 10px;
+  border-radius: 10px;
+}
+
+/* image animation */
+.fade-img {
+  opacity: 0;
+  transform: scale(0.9);
+  animation: zoomFade 2s forwards;
+}
+
+.fade-img:nth-of-type(1){animation-delay:0s;}
+.fade-img:nth-of-type(2){animation-delay:1.5s;}
+.fade-img:nth-of-type(3){animation-delay:3s;}
+.fade-img:nth-of-type(4){animation-delay:4.5s;}
+
+@keyframes zoomFade {
+  to { opacity:1; transform:scale(1); }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div class="screen active" id="screen0">
+  <h2>🔐 Enter Access Code</h2>
+  <input type="password" id="pass">
+  <button onclick="checkPass()">Unlock</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" src="music.mp3"></audio>
+
+<!-- 1 -->
+<div class="screen" id="screen1">
+  <h2>Access Granted ✔</h2>
+  <button onclick="nextScreen()">Continue</button>
+</div>
+
+<!-- 2 -->
+<div class="screen" id="screen2">
+  <h2>Welcome to the Vincenzo System ⚖️</h2>
+  <p>
+    Power. Strategy. Control.<br>
+    Every move matters.
+  </p>
+  <button onclick="nextScreen()">Next</button>
+</div>
+
+<!-- 3 IMAGES -->
+<div class="screen" id="screen3">
+  <h2>Vincenzo Moments 📸</h2>
+
+  <img src="pic1.jpg" class="fade-img">
+  <img src="pic2.jpg" class="fade-img">
+  <img src="pic3.jpg" class="fade-img">
+  <img src="pic4.jpg" class="fade-img">
+
+  <button onclick="nextScreen()">Next</button>
+</div>
+
+<!-- 4 MESSAGE -->
+<div class="screen" id="screen4">
+  <h2>Final Message ⚖️</h2>
+  <p>
+    In this world,<br>
+    trust is rare and power defines everything.<br><br>
+
+    Those who stay calm,<br>
+    think smart,<br>
+    and move silently…<br>
+    are the ones who win.<br><br>
+
+    Remember…<br>
+    not everyone sees your strength,<br>
+    but that doesn’t mean it isn’t there.
+  </p>
+  <button onclick="nextScreen()">Finish</button>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="screen5">
+  <h1>🔥 SYSTEM CLOSED 🔥</h1>
+</div>
+
+<script>
+
+let current = 1;
+
+function checkPass() {
+  let pass = document.getElementById("pass").value;
+
+  if (pass === "2026") {
+    document.getElementById("screen0").classList.remove("active");
+    document.getElementById("screen1").classList.add("active");
+    document.getElementById("music").play();
+  } else {
+    document.getElementById("error").innerText = "Wrong Code ❌";
+  }
+}
+
+function nextScreen() {
+  document.getElementById("screen" + current).classList.remove("active");
+  current++;
+  document.getElementById("screen" + current).classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
